@@ -91,16 +91,22 @@ This spins up PostgreSQL with the `pgvector` extension preloaded on port `5432` 
 
    EMBEDDING_SERVICE_URL=http://127.0.0.1:8001
    ```
-4. Run the database migrations (this enables `pgvector`, creates the tables, and builds the HNSW index):
-   ```bash
+4. **Important (Windows/PowerShell)**: Before running any `php artisan` commands, configure PHP to load our local `php.ini` file by setting the environment variable in your terminal window:
+   ```powershell
+   $env:PHPRC="c:\Users\manis\Projects\TrueConnect"
+   ```
+   *If you skip this, PHP will throw a `Call to undefined function mb_split()` error since default system PHP configurations usually disable the mbstring extension.*
+
+5. Run the database migrations (this enables `pgvector`, creates the tables, and builds the HNSW index):
+   ```powershell
    php artisan migrate:fresh
    ```
-5. Seed the database with the pre-configured test users, posts, and interactions:
-   ```bash
+6. Seed the database with the pre-configured test users, posts, and interactions:
+   ```powershell
    php artisan db:seed
    ```
-6. Start the Laravel development server:
-   ```bash
+7. Start the Laravel development server:
+   ```powershell
    php artisan serve --port=8000
    ```
    The API will be available on `http://127.0.0.1:8000`.
@@ -157,8 +163,9 @@ We have written a complete feature test suite verifying:
 To run the tests:
 1. Ensure your PostgreSQL container is running.
 2. Navigate to the `/backend` directory.
-3. Run the following command:
-   ```bash
+3. Set the local config environment variable and execute the test command:
+   ```powershell
+   $env:PHPRC="c:\Users\manis\Projects\TrueConnect"
    php artisan test
    ```
 
