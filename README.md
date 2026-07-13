@@ -116,12 +116,33 @@ This spins up PostgreSQL with the `pgvector` extension preloaded on port `5432` 
    ```bash
    npm install
    ```
-3. Start the Expo development server:
-   ```bash
-   npm start
-   ```
-   Press `w` to run the web version of the Feed Screen directly in your browser, or scan the QR code using the Expo Go app on your phone.
+3. Run the client.
+   * **For Web Mode**:
+     ```bash
+     npx expo start --web --clear
+     ```
+   * **For Android Emulator Mode**:
+     1. Open your Android emulator in Android Studio.
+     2. Open a terminal and run the packager advertising `127.0.0.1`:
+        ```powershell
+        $env:ANDROID_HOME="C:\Users\manis\AppData\Local\Android\Sdk"
+        $env:ANDROID_SDK_ROOT="C:\Users\manis\AppData\Local\Android\Sdk"
+        $env:REACT_NATIVE_PACKAGER_HOSTNAME="127.0.0.1"
+        npx expo start --android --clear
+        ```
+     3. Enable loopback port routing on the host device:
+        ```bash
+        adb reverse tcp:8081 tcp:8081
+        adb reverse tcp:8000 tcp:8000
+        ```
+   
    *Note: The app will automatically connect to `http://127.0.0.1:8000` (on iOS/Web) or `http://10.0.2.2:8000` (on Android Emulator).*
+
+4. **Navigation Cleanup Note**:
+   The mobile app's navigation was consolidated into a single-screen `Stack` router. The starter template's "Explore" tab, native tab controller (`app-tabs.tsx`), and splash screens have been deleted to comply with the project requirement of a single React Native Feed Screen.
+   
+5. **Profile Image Rendering**:
+   Seeded profile avatars are rendered using `expo-image` rather than the default React Native `Image` component. This enables high-performance native parsing and rendering of SVG files directly from the database.
 
 ---
 
